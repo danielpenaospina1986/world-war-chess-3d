@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>World War Chess 3D</title>
+  <meta name="description" content="Ajedrez de estrategia en 3D con unidades militares. Un juego de Simón.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♜</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <!-- Menú principal -->
+  <section id="menu" class="screen">
+    <div class="panel">
+      <p class="kicker">Un juego de Simón</p>
+      <h1>World War<br>Chess <span>3D</span></h1>
+      <p class="lead">Ajedrez de estrategia con tanques, artillería e infantería. Destruye al Comandante enemigo para ganar.</p>
+      <div class="buttons">
+        <button id="btn-host" class="primary">Crear partida en línea</button>
+        <button id="btn-join">Unirme con código</button>
+        <button id="btn-local">Dos jugadores en este aparato</button>
+        <button id="menu-help" class="ghost">Cómo se juega</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unirse -->
+  <section id="join" class="screen hidden">
+    <div class="panel">
+      <h2>Unirme a una partida</h2>
+      <p class="lead">Escribe el código que aparece en el aparato del otro jugador.</p>
+      <input id="join-code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO">
+      <p id="join-error" class="error"></p>
+      <div class="buttons">
+        <button id="join-go" class="primary">Entrar</button>
+        <button id="join-back" class="ghost">Volver</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sala de espera -->
+  <section id="lobby" class="screen hidden">
+    <div class="panel">
+      <h2 id="lobby-title">Sala creada</h2>
+      <p class="muted">Código de la sala</p>
+      <div id="lobby-code" class="code">-----</div>
+      <p id="lobby-status" class="lead"></p>
+      <p id="lobby-link" class="link"></p>
+      <div class="buttons">
+        <button id="lobby-share" class="primary">Compartir invitación</button>
+        <button id="lobby-copy">Copiar link</button>
+        <button id="lobby-retry" class="hidden">Intentar de nuevo</button>
+        <button id="lobby-back" class="ghost">Cancelar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de juego -->
+  <header id="hud" class="hidden">
+    <div class="turn"><span id="turn-chip"></span><span id="turn-label">Turno</span></div>
+    <div class="score" title="Unidades en pie">
+      <span class="dot verde"></span><span id="count-verde">16</span>
+      <span class="dot arena"></span><span id="count-arena">16</span>
+    </div>
+    <span id="room-badge" class="hidden"></span>
+    <div class="tools">
+      <button id="btn-rotate" title="Girar cámara con el turno">🔄</button>
+      <button id="btn-sound" title="Sonido">🔊</button>
+      <button id="btn-help" title="Reglas">?</button>
+      <button id="btn-menu">Menú</button>
+    </div>
+  </header>
+
+  <!-- Ficha de la unidad -->
+  <aside id="info" class="hidden">
+    <button id="info-close" aria-label="Cerrar">×</button>
+    <div class="info-head"><b id="info-name"></b><span id="info-team" class="team-tag"></span></div>
+    <div class="info-meta"><span id="info-chess"></span> · <span id="info-hp"></span></div>
+    <p id="info-desc"></p>
+  </aside>
+
+  <!-- Reglas -->
+  <section id="help" class="screen hidden">
+    <div class="panel wide">
+      <h2>Cómo se juega</h2>
+      <p>Se juega por turnos como el ajedrez. Toca una de tus unidades para ver a dónde puede ir:</p>
+      <ul class="legend">
+        <li><span class="m move"></span> moverse</li>
+        <li><span class="m attack"></span> atacar</li>
+        <li><span class="m fire"></span> disparo de artillería</li>
+      </ul>
+      <p>Cada ataque quita 1 punto de vida. Si la unidad enemiga queda destruida, tu unidad ocupa su casilla. Si sobrevive, tu unidad se queda donde estaba. <b>Gana quien destruya al Comandante enemigo.</b></p>
+      <ul id="help-units" class="units"></ul>
+      <div class="buttons"><button id="help-close" class="primary">Entendido</button></div>
+    </div>
+  </section>
+
+  <!-- Fin de partida -->
+  <section id="end" class="screen hidden">
+    <div class="panel">
+      <h1 id="end-title">¡Victoria!</h1>
+      <p id="end-sub" class="lead"></p>
+      <div class="buttons">
+        <button id="end-again" class="primary">Revancha</button>
+        <button id="end-menu" class="ghost">Menú</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

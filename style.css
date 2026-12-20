@@ -1,0 +1,94 @@
+@font-face { font-family: 'Black Ops One'; font-weight: 400; font-display: swap; src: url(fonts/black-ops-one-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 700; font-display: swap; src: url(fonts/barlow-latin-700-normal.woff2) format('woff2'); }
+:root {
+  --ink: #f3ecd6;
+  --muted: #b9b199;
+  --panel: rgba(28, 30, 20, 0.88);
+  --line: rgba(243, 236, 214, 0.18);
+  --olive: #5b6e34;
+  --olive-hi: #7c9446;
+  --sand: #c4a46a;
+  --red: #d9483a;
+  --amber: #f2a33a;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1e14; color: var(--ink); font-family: 'Barlow', system-ui, sans-serif; }
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.hidden { display: none !important; }
+button { font: inherit; cursor: pointer; }
+
+/* ---------- Pantallas ---------- */
+.screen { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at center, rgba(20, 22, 14, 0.35), rgba(20, 22, 14, 0.75)); z-index: 10; }
+.panel { width: min(440px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 30px 28px 24px; backdrop-filter: blur(6px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); max-height: calc(100vh - 40px); overflow: auto; position: relative; }
+.panel::before { content: ''; position: absolute; inset: 6px; border: 1px dashed rgba(243, 236, 214, 0.08); border-radius: 3px; pointer-events: none; }
+.panel.wide { width: min(620px, 100%); }
+h1, h2 { font-family: 'Black Ops One', 'Barlow', sans-serif; font-weight: 400; margin: 0 0 12px; letter-spacing: 0.02em; line-height: 1; }
+h1 { font-size: clamp(40px, 9vw, 56px); }
+h1 span { color: var(--amber); }
+h2 { font-size: 28px; }
+.kicker { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; color: var(--amber); margin: 0 0 10px; font-weight: 700; }
+.lead { color: var(--muted); line-height: 1.45; margin: 0 0 20px; }
+.muted { color: var(--muted); }
+.error { color: #ff8a7a; min-height: 1.2em; margin: 6px 0 10px; }
+.buttons { display: grid; gap: 10px; margin-top: 8px; }
+.buttons button { padding: 13px 16px; border-radius: 4px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--ink); font-weight: 700; letter-spacing: 0.02em; text-align: left; transition: background 0.15s, transform 0.1s; }
+.buttons button:hover { background: rgba(255, 255, 255, 0.12); }
+.buttons button:active { transform: translateY(1px); }
+.buttons button.primary { background: var(--olive); border-color: var(--olive-hi); }
+.buttons button.primary:hover { background: var(--olive-hi); }
+.buttons button.ghost { background: transparent; color: var(--muted); }
+
+#join-code { width: 100%; padding: 14px; font-family: 'Black Ops One', monospace; font-size: 34px; letter-spacing: 0.25em; text-align: center; text-transform: uppercase; background: rgba(0, 0, 0, 0.35); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; outline: none; }
+#join-code:focus { border-color: var(--amber); }
+.code { font-family: 'Black Ops One', monospace; font-size: clamp(44px, 13vw, 64px); letter-spacing: 0.18em; color: var(--amber); margin: 4px 0 14px; }
+.link { font-size: 12px; color: var(--muted); word-break: break-all; margin: -8px 0 14px; opacity: 0.8; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: linear-gradient(rgba(20, 22, 14, 0.85), rgba(20, 22, 14, 0)); z-index: 5; pointer-events: none; flex-wrap: wrap; }
+#hud > * { pointer-events: auto; }
+.turn { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 7px 12px; border-radius: 4px; font-weight: 700; }
+#turn-chip { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.7); }
+.score { display: flex; align-items: center; gap: 6px; background: var(--panel); border: 1px solid var(--line); padding: 7px 10px; border-radius: 4px; font-weight: 700; font-size: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.verde { background: var(--olive-hi); } .dot.arena { background: var(--sand); margin-left: 6px; }
+#room-badge { font-family: 'Black Ops One', monospace; letter-spacing: 0.1em; color: var(--amber); background: var(--panel); border: 1px solid var(--line); padding: 7px 10px; border-radius: 4px; font-size: 14px; }
+.tools { margin-left: auto; display: flex; gap: 6px; }
+.tools button { background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 4px; padding: 7px 11px; font-weight: 700; min-width: 38px; }
+.tools button.off { opacity: 0.45; }
+
+/* ---------- Ficha ---------- */
+#info { position: fixed; left: 12px; bottom: 12px; width: min(360px, calc(100% - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; z-index: 5; backdrop-filter: blur(6px); }
+#info-close { position: absolute; top: 6px; right: 8px; background: none; border: none; color: var(--muted); font-size: 22px; line-height: 1; }
+.info-head { display: flex; align-items: center; gap: 8px; font-size: 17px; padding-right: 20px; }
+.team-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 2px 7px; border-radius: 3px; }
+.team-tag.verde { background: var(--olive); } .team-tag.arena { background: var(--sand); color: #2a2216; }
+.info-meta { color: var(--amber); font-size: 13px; margin: 4px 0 6px; font-weight: 600; }
+#info-desc { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+/* ---------- Reglas ---------- */
+.legend { list-style: none; padding: 0; display: flex; gap: 16px; flex-wrap: wrap; margin: 6px 0 12px; }
+.legend li { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.m { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+.m.move { background: #9dff6a; opacity: 0.8; transform: scale(0.6); }
+.m.attack { border: 3px solid #ff3b2f; }
+.m.fire { border: 3px solid #ffa31a; outline: 2px dashed #ffa31a; outline-offset: 2px; transform: scale(0.8); }
+.units { padding-left: 18px; line-height: 1.4; color: var(--muted); }
+.units li { margin-bottom: 8px; }
+.units b { color: var(--ink); }
+#help p { line-height: 1.45; }
+
+/* ---------- Aviso ---------- */
+#toast { position: fixed; left: 50%; top: 64px; transform: translate(-50%, -10px); background: var(--panel); border: 1px solid var(--line); padding: 10px 16px; border-radius: 4px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 20; max-width: calc(100% - 24px); text-align: center; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast.warn { border-color: var(--red); color: #ffd0c8; }
+
+#end .panel { text-align: center; }
+#end .buttons button { text-align: center; }
+
+@media (max-width: 560px) {
+  #hud { padding: 8px; gap: 6px; }
+  .turn, .score, #room-badge, .tools button { font-size: 13px; padding: 6px 8px; }
+  .panel { padding: 24px 20px 20px; }
+}
